@@ -1,0 +1,90 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Sift Finding",
+    "description": "Standard structure returned by every Sift critic.",
+    "type": "object",
+    "required": [
+        "type",
+        "severity",
+        "confidence",
+        "title",
+        "short",
+        "suggestion"
+    ],
+    "properties": {
+        "type": {
+            "type": "string",
+            "description": "What category of issue this is.",
+            "enum": [
+                "summary",
+                "risk",
+                "hallucination",
+                "simplification"
+            ]
+        },
+        "severity": {
+            "type": "string",
+            "description": "How serious the issue is.",
+            "enum": [
+                "low",
+                "medium",
+                "high",
+                "critical"
+            ]
+        },
+        "confidence": {
+            "type": "number",
+            "description": "How certain Sift is about the finding.",
+            "minimum": 0,
+            "maximum": 1
+        },
+        "title": {
+            "type": "string",
+            "description": "Short title for the finding."
+        },
+        "short": {
+            "type": "string",
+            "description": "One-line explanation used in concise mode."
+        },
+        "normal": {
+            "type": "string",
+            "description": "2-3 sentence explanation used in normal mode."
+        },
+        "deep": {
+            "type": "object",
+            "description": "Detailed explanation used in deep mode.",
+            "properties": {
+                "explanation": {
+                    "type": "string",
+                    "description": "Beginner-friendly explanation of the issue."
+                },
+                "syntax": {
+                    "type": "string",
+                    "description": "Correct syntax or code snippet."
+                },
+                "example": {
+                    "type": "string",
+                    "description": "Simple example showing the issue or fix."
+                }
+            },
+            "required": [
+                "explanation"
+            ],
+            "additionalProperties": false
+        },
+        "suggestion": {
+            "type": "string",
+            "description": "What the user should do instead."
+        },
+        "file": {
+            "type": "string",
+            "description": "File where the issue occurs."
+        },
+        "line": {
+            "type": "integer",
+            "description": "Approximate line number of the issue.",
+            "minimum": 1
+        }
+    },
+    "additionalProperties": false
+}
