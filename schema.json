@@ -1,0 +1,35 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Sift Configuration Schema",
+  "type": "object",
+  "properties": {
+    "mode": {
+      "type": "string",
+      "description": "Defines the depth of the AI autopsy.",
+      "enum": ["concise", "normal", "deep"],
+      "default": "normal"
+    },
+    "minimumSeverity": {
+      "type": "string",
+      "description": "Filters the findings displayed based on their impact.",
+      "enum": ["low", "medium", "high", "critical"],
+      "default": "low"
+    },
+    "enabledCritics": {
+      "type": "array",
+      "description": "List of the automated critics to run.",
+      "items": {
+        "type": "string",
+        "enum": ["summary", "risk", "hallucination", "simplification"]
+      },
+      "uniqueItems": true
+    },
+    "ignore": {
+      "type": "array",
+      "description": "Glob patterns for files or directories that Sift should never scan.",
+      "items": { "type": "string" },
+      "default": ["node_modules", "dist"]
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,25 @@
+node_modules/
+dist/
+*.js.map
+*.tgz
+
+# Local environment
+.env
+.env.local
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Sift specific
+pnpm-lock.yaml.*
+.gemini/
+yugankcfg
+~/.siftcfg
+.siftcfg
+
+# OS
+.DS_Store
+Thumbs.db

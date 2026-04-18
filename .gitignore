@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.js.map
+
+# Local environment — never commit this
+.env
+
+# Sift generated files
+pnpm-lock.yaml.*
