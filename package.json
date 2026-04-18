@@ -1,7 +1,6 @@
 {
   "name": "sift-autopsy",
-  "version": "1.0.0",
-
+  "version": "1.0.1",
   "description": "Autopsy AI-generated code changes. Detect hallucinated APIs, risky code, and unnecessary complexity.",
   "keywords": [
     "ai",
@@ -14,16 +13,17 @@
   ],
   "author": "Yugank Das",
   "license": "MIT",
-  "homepage": "https://github.com/yugankdas/sift#readme",
+  "homepage": "https://github.com/yugankdas/sift-autopsy#readme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/yugankdas/sift.git"
+    "url": "git+https://github.com/yugankdas/sift-autopsy.git"
   },
-  "main": "./dist/index.js",
-  "types": "./dist/index.d.ts",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
   "bin": {
-    "sift": "./dist/index.js"
+    "sift": "dist/index.js"
   },
+
   "files": [
     "dist",
     "README.md",
